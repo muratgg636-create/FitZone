@@ -5,214 +5,584 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0A1430">
-<title>FitZone — Твоя форма. Твои правила.</title>
+<title>FitZone — Фитнес-клуб</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#0A1430;--blue:#0297DE;--orange:#FC7340;--white:#fff;--muted:#9AAAC4;--panel:#101F3B}
+:root{
+ --bg:#0A1430;
+ --panel:#111F3B;
+ --panel2:#152747;
+ --blue:#0297DE;
+ --orange:#FC7340;
+ --white:#F5F7FC;
+ --muted:#9AAAC4;
+ --line:#ffffff18;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Montserrat,Arial,sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
-button,input,textarea{font:inherit}button{cursor:pointer}
-header{height:78px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16;position:relative;z-index:5;background:#0a1430}
-.logo{font-size:25px;font-weight:900;letter-spacing:1px}.logo span{color:var(--blue)}
-.nav{display:flex;align-items:center;gap:28px}.nav a{color:#c3cee0;text-decoration:none;font-size:13px;font-weight:600}.nav a:hover{color:#fff}
-.btn{border:0;border-radius:8px;padding:14px 22px;font-weight:800;color:#fff;background:var(--orange);transition:transform .25s,filter .25s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.menu-btn{width:44px;height:44px;background:#ffffff10;border:1px solid #ffffff25;border-radius:9px;color:white;font-size:23px}
-.hero{min-height:calc(100svh - 78px);padding:75px 7%;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(10,20,48,.98) 0%,rgba(10,20,48,.88) 43%,rgba(10,20,48,.45) 100%),url("athlete.png") center 35%/cover no-repeat;opacity:.95}
-.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 75% 45%,rgba(2,151,222,.18),transparent 48%),linear-gradient(0deg,#0A1430 0%,transparent 23%)}
-.hero-text{max-width:680px;position:relative;z-index:2}
-.eyebrow{color:var(--blue);font-size:12px;letter-spacing:4px;font-weight:800;margin-bottom:24px}
-h1{font-size:clamp(44px,6.6vw,88px);line-height:1.02;font-weight:900;letter-spacing:-3px}
+body{
+ font-family:Manrope,Arial,sans-serif;
+ background:var(--bg);
+ color:var(--white);
+ overflow-x:hidden;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{
+ outline:2px solid var(--blue);outline-offset:3px
+}
+header{
+ height:78px;padding:0 6%;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ position:relative;z-index:5;background:var(--bg)
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--blue)}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{
+ color:#c3cee0;text-decoration:none;font-size:13px;font-weight:700;
+ transition:color .2s
+}
+.nav a:hover{color:var(--blue)}
+.btn{
+ border:0;border-radius:8px;padding:14px 21px;
+ font-weight:800;color:white;background:var(--orange);
+ transition:transform .2s,filter .2s
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.menu-btn{
+ width:44px;height:44px;background:#ffffff0b;
+ border:1px solid var(--line);border-radius:9px;color:white;
+ display:grid;place-items:center
+}
+.menu-btn svg{width:23px;height:23px}
+.hero{
+ min-height:calc(100svh - 78px);
+ padding:75px 7%;
+ display:flex;align-items:center;
+ position:relative;isolation:isolate;overflow:hidden
+}
+.hero:before{
+ content:"";position:absolute;inset:0;z-index:-2;
+ background:
+ linear-gradient(90deg,rgba(10,20,48,.98) 0%,rgba(10,20,48,.88) 43%,rgba(10,20,48,.43) 100%),
+ url("athlete.png") center 35%/cover no-repeat;
+}
+.hero:after{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:radial-gradient(ellipse at 75% 45%,#0297de25,transparent 48%),
+ linear-gradient(0deg,var(--bg),transparent 25%);
+}
+.hero-text{max-width:670px;position:relative;z-index:2}
+.eyebrow{
+ color:var(--blue);font-size:11px;letter-spacing:3px;
+ font-weight:800;margin-bottom:22px
+}
+h1{
+ font-size:clamp(43px,6.3vw,82px);
+ line-height:1.04;font-weight:800;letter-spacing:-3px
+}
 h1 span{color:var(--blue)}
-.hero-desc{color:#b4c1d7;font-size:15px;line-height:1.85;max-width:470px;margin:27px 0 32px}
+.hero-desc{
+ color:#bac6d9;font-size:15px;line-height:1.9;
+ max-width:470px;margin:25px 0 30px
+}
 .hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.text-link{color:white;text-decoration:none;font-size:13px;font-weight:700}
-.stats{position:absolute;right:6%;top:50%;transform:translateY(-50%);z-index:2;display:grid;gap:15px;width:185px}
-.stat{background:rgba(16,31,59,.82);border:1px solid #ffffff20;padding:17px 18px;border-radius:13px;backdrop-filter:blur(12px)}
-.stat strong{display:block;font-size:27px;color:var(--blue);font-weight:900}.stat small{display:block;color:#aab8cf;font-size:10px;line-height:1.5;margin-top:5px}
-.features{padding:34px 7% 75px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.feature{background:#111f3b;border:1px solid #ffffff12;border-radius:13px;padding:24px;display:flex;gap:16px;align-items:center;min-width:0}
-.feature-icon{width:48px;height:48px;border-radius:12px;background:#0297de20;color:var(--blue);display:grid;place-items:center;font-size:23px;flex-shrink:0}
-.feature h3{font-size:14px;margin-bottom:7px}.feature p{font-size:11px;color:var(--muted);line-height:1.6}
-.section{padding:75px 7%}.section-title{text-align:center;font-size:34px;font-weight:900;margin-bottom:12px}.section-sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:38px}
-.review-preview{max-width:800px;margin:0 auto;background:#111f3b;border:1px solid #ffffff14;border-radius:14px;padding:28px;text-align:center}.review-preview p{color:#c4cee0;font-size:13px;line-height:1.7;margin:12px 0 20px}
+.text-link{
+ color:white;font-size:13px;font-weight:700;
+ background:none;border:0
+}
+.text-link:hover{color:var(--blue)}
+.hero-note{
+ display:flex;align-items:center;gap:9px;
+ margin-top:35px;color:#9eafc9;font-size:11px
+}
+.hero-note svg{width:18px;height:18px;color:var(--blue)}
+.side-info{
+ position:absolute;right:6%;top:50%;transform:translateY(-50%);
+ z-index:2;display:grid;gap:13px;width:190px
+}
+.info-card{
+ background:#101f3bd9;border:1px solid #ffffff20;
+ padding:17px;border-radius:12px;backdrop-filter:blur(12px)
+}
+.info-card small{
+ display:block;color:#9eafc9;font-size:10px;
+ letter-spacing:1px;margin-bottom:7px
+}
+.info-card strong{font-size:19px;color:var(--blue);font-weight:800}
+.info-card p{font-size:10px;line-height:1.6;color:#aab8cf;margin-top:5px}
+.features{
+ padding:35px 7% 75px;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px
+}
+.feature{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:13px;padding:24px;
+ display:flex;gap:16px;align-items:center;min-width:0
+}
+.feature-icon{
+ width:48px;height:48px;flex-shrink:0;
+ border-radius:12px;background:#0297de1c;
+ color:var(--blue);display:grid;place-items:center
+}
+.feature-icon svg{width:25px;height:25px}
+.feature h3{font-size:14px;margin-bottom:7px}
+.feature p{font-size:11px;color:var(--muted);line-height:1.7}
+.section{padding:75px 7%}
+.section-title{text-align:center;font-size:32px;font-weight:800;margin-bottom:12px}
+.section-sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:35px}
+.review-preview{
+ max-width:800px;margin:0 auto;background:var(--panel);
+ border:1px solid var(--line);border-radius:14px;padding:28px;text-align:center
+}
 .stars{color:var(--orange);letter-spacing:3px;margin-bottom:13px}
-footer{padding:28px 7%;border-top:1px solid #ffffff15;color:#7f91ae;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:20;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.review-preview p{color:#c4cee0;font-size:13px;line-height:1.8;margin:12px 0 20px}
+footer{
+ padding:28px 7%;border-top:1px solid var(--line);
+ color:#8192ae;font-size:11px;display:flex;
+ justify-content:space-between;gap:15px;flex-wrap:wrap
+}
+
+/* Выдвижные страницы */
+.overlay{
+ position:fixed;inset:0;background:#000b;z-index:20;
+ opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s
+}
 .overlay.show{opacity:1;visibility:visible}
-.page{position:fixed;z-index:21;inset:0;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(105%);visibility:hidden;transition:transform .48s cubic-bezier(.22,.8,.25,1),visibility .48s}
+.page{
+ position:fixed;z-index:21;inset:0;background:var(--bg);
+ overflow-y:auto;overscroll-behavior:contain;
+ transform:translateY(105%);visibility:hidden;
+ transition:transform .48s cubic-bezier(.22,.8,.25,1),visibility .48s
+}
 .page.show{transform:translateY(0);visibility:visible}
 .page-inner{min-height:100%;padding:28px 6% 55px;max-width:1250px;margin:auto}
 .page-head{display:flex;align-items:center;gap:17px;margin-bottom:36px}
-.back-btn,.close-btn{width:44px;height:44px;border-radius:10px;border:1px solid #ffffff22;background:#ffffff0d;color:white;font-size:25px;flex-shrink:0}
-.page-head h2{font-size:clamp(23px,4vw,34px);font-weight:900}
-.page-kicker{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:3px;margin-bottom:8px}
-.plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;margin:15px auto 0;max-width:1000px}
-.plan{background:#101f3b;border:1px solid #ffffff20;border-radius:16px;padding:27px 22px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:260px}
-.plan.best{border:1px solid var(--orange);box-shadow:0 12px 45px #fc734022;transform:translateY(-16px)}
-.plan h3{font-size:16px}.price{font-size:clamp(25px,3vw,34px);font-weight:900;margin:15px 0}.plan p{font-size:12px;color:var(--muted);line-height:1.8}
-.discount{display:inline-block;background:var(--orange);padding:7px 12px;border-radius:6px;font-size:11px;font-weight:900}
-.plan button{width:100%}.plan .old-price{text-decoration:line-through;color:#8290a8;font-size:14px}
-.payment-wrap{max-width:620px;margin:0 auto;background:#101f3b;border:1px solid #ffffff18;border-radius:16px;padding:28px}
-.payment-summary{padding:15px 17px;border-radius:10px;background:#0297de16;border:1px solid #0297de55;margin-bottom:22px;color:#dcecff;font-weight:800}
+.back-btn,.close-btn{
+ width:44px;height:44px;border-radius:10px;
+ border:1px solid var(--line);background:#ffffff0b;
+ color:white;font-size:25px;flex-shrink:0
+}
+.page-head h2{font-size:clamp(23px,4vw,34px);font-weight:800}
+.page-kicker{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:3px;margin-bottom:8px}
+
+/* Тарифы */
+.plans-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:18px;align-items:stretch;margin:15px auto 0;max-width:1000px
+}
+.plan{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:16px;padding:27px 22px;text-align:center;
+ display:flex;flex-direction:column;justify-content:space-between;
+ gap:20px;min-height:260px
+}
+.plan.best{
+ border:1px solid var(--orange);
+ box-shadow:0 12px 45px #fc734022;transform:translateY(-16px)
+}
+.plan h3{font-size:15px}
+.price{font-size:clamp(25px,3vw,34px);font-weight:800;margin:15px 0}
+.plan p{font-size:12px;color:var(--muted);line-height:1.8}
+.discount{
+ display:inline-block;background:var(--orange);padding:7px 12px;
+ border-radius:6px;font-size:11px;font-weight:800
+}
+.plan button{width:100%}
+.old-price{text-decoration:line-through;color:#8290a8;font-size:14px}
+
+/* Оформление заявки */
+.payment-wrap{
+ max-width:620px;margin:0 auto;background:var(--panel);
+ border:1px solid var(--line);border-radius:16px;padding:28px
+}
+.payment-summary{
+ padding:15px 17px;border-radius:10px;
+ background:#0297de16;border:1px solid #0297de55;
+ margin-bottom:22px;color:#dcecff;font-weight:800
+}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.field.full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.field.full{grid-column:1/-1}
 .field label{font-size:11px;color:#b8c5d9;font-weight:700}
-.field input{width:100%;padding:14px;border:1px solid #ffffff22;background:#0a1430;color:white;border-radius:8px;outline:none;min-width:0}
-.field input:focus{border-color:var(--blue)}
-.payment-note{color:#8495b2;font-size:10px;line-height:1.6;margin:4px 0 18px}
+.field input,.review-form input,.review-form textarea{
+ width:100%;padding:14px;border:1px solid #ffffff22;
+ background:#0a1430;color:white;border-radius:8px;outline:none
+}
+.field input:focus,.review-form input:focus,.review-form textarea:focus{border-color:var(--blue)}
+.payment-note{color:#8495b2;font-size:11px;line-height:1.7;margin:5px 0 18px}
 .payment-wrap .btn{width:100%}
-.success{display:none;text-align:center;padding:35px 10px}.success .check{font-size:55px;color:var(--blue);margin-bottom:15px}
-.review-page-grid{max-width:850px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.review-card{background:#101f3b;border:1px solid #ffffff18;border-radius:14px;padding:24px}
-.review-card p{color:#c4cee0;font-size:13px;line-height:1.75}.review-card strong{display:block;margin-top:17px;font-size:13px}
-.review-form{max-width:650px;margin:28px auto 0;background:#101f3b;border:1px solid #ffffff18;border-radius:14px;padding:25px}
-.review-form h3{margin-bottom:18px}.review-form input,.review-form textarea{width:100%;padding:14px;border:1px solid #ffffff20;background:#0a1430;color:white;border-radius:8px;margin-bottom:12px;outline:none}
-.review-form textarea{min-height:100px;resize:vertical}.rating{display:flex;gap:8px;margin:5px 0 17px}.rating button{background:none;border:0;color:#596780;font-size:28px}.rating button.active{color:var(--orange)}
-.account-drawer{position:fixed;z-index:22;right:0;top:0;bottom:0;width:min(440px,92vw);background:#101e39;box-shadow:0 0 55px #0009;transform:translateX(105%);visibility:hidden;transition:transform .42s cubic-bezier(.22,.8,.25,1),visibility .42s;overflow-y:auto;padding:28px}
+.success{display:none;text-align:center;padding:35px 10px}
+.success svg{width:55px;height:55px;color:var(--blue);margin-bottom:15px}
+
+/* Отзывы */
+.review-page-grid{
+ max-width:850px;margin:0 auto;
+ display:grid;grid-template-columns:1fr 1fr;gap:16px
+}
+.review-card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:14px;padding:24px
+}
+.review-card p{color:#c4cee0;font-size:13px;line-height:1.8}
+.review-card strong{display:block;margin-top:17px;font-size:13px}
+.review-form{
+ max-width:650px;margin:28px auto 0;
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:14px;padding:25px
+}
+.review-form h3{margin-bottom:18px}
+.review-form input,.review-form textarea{margin-bottom:12px}
+.review-form textarea{min-height:100px;resize:vertical}
+.rating{display:flex;gap:8px;margin:5px 0 17px}
+.rating button{background:none;border:0;color:#596780;font-size:28px}
+.rating button.active{color:var(--orange)}
+
+/* Боковое меню */
+.account-drawer{
+ position:fixed;z-index:22;right:0;top:0;bottom:0;
+ width:min(440px,92vw);background:#101e39;
+ box-shadow:0 0 55px #0009;transform:translateX(105%);
+ visibility:hidden;transition:transform .42s cubic-bezier(.22,.8,.25,1),visibility .42s;
+ overflow-y:auto;padding:28px
+}
 .account-drawer.show{transform:translateX(0);visibility:visible}
-.account-head{display:flex;align-items:center;gap:13px;margin-bottom:30px}.account-head h2{font-size:23px}
-.account-links{display:grid;gap:12px}.account-links button{background:#0b1730;border:1px solid #ffffff18;color:white;text-align:left;padding:19px;border-radius:10px;font-weight:700;font-size:14px}
-.account-detail{display:none}.account-detail.show{display:block}
-.account-info{margin-top:5px;padding:22px;background:#0b1730;border-radius:12px;color:#c6d1e4;font-size:13px;line-height:1.9;border:1px solid #ffffff12}
-.account-info strong{color:white}.trainer-avatar{width:100px;height:100px;border-radius:50%;background:#203453;display:grid;place-items:center;font-size:42px;margin-bottom:18px}
+.account-head{display:flex;align-items:center;gap:13px;margin-bottom:30px}
+.account-head h2{font-size:23px}
+.account-links{display:grid;gap:12px}
+.account-links button{
+ background:#0b1730;border:1px solid var(--line);
+ color:white;text-align:left;padding:19px;border-radius:10px;
+ font-weight:700;font-size:14px
+}
+.account-links button:hover{border-color:var(--blue)}
+.account-detail{display:none}
+.account-detail.show{display:block}
+.account-info{
+ margin-top:5px;padding:22px;background:#0b1730;
+ border-radius:12px;color:#c6d1e4;font-size:13px;
+ line-height:1.9;border:1px solid var(--line)
+}
+.account-info strong{color:white}
+.trainer-avatar{
+ width:100px;height:100px;border-radius:50%;
+ background:#203453;display:grid;place-items:center;
+ margin-bottom:18px;overflow:hidden
+}
+.trainer-avatar svg{width:45px;height:45px;color:#8aa5c8}
+
 @media(max-width:850px){
- .nav{display:none}.hero{padding:65px 6%;min-height:calc(100svh - 70px)}
- .hero:before{background:linear-gradient(90deg,rgba(10,20,48,.96),rgba(10,20,48,.62)),url("athlete.png") 58% center/cover no-repeat}
- .hero-text{max-width:75%}.stats{right:4%;width:150px}.stat{padding:13px}.stat strong{font-size:22px}
+ .nav{display:none}
+ .hero{padding:65px 6%;min-height:calc(100svh - 70px)}
+ .hero:before{
+  background:linear-gradient(90deg,rgba(10,20,48,.96),rgba(10,20,48,.62)),
+  url("athlete.png") 58% center/cover no-repeat
+ }
+ .hero-text{max-width:75%}
+ .side-info{right:4%;width:150px}
+ .info-card{padding:13px}
  .features{grid-template-columns:1fr;padding-left:6%;padding-right:6%}
- .plans-grid{grid-template-columns:1fr;max-width:500px}.plan{min-height:210px}.plan.best{transform:none;order:-1}
+ .plans-grid{grid-template-columns:1fr;max-width:500px}
+ .plan{min-height:210px}
+ .plan.best{transform:none;order:-1}
 }
 @media(max-width:560px){
- header{height:70px;padding:0 5%}.hero{min-height:calc(100svh - 70px);padding:50px 6%;align-items:center}
- .hero:before{background:linear-gradient(90deg,rgba(10,20,48,.94),rgba(10,20,48,.68)),url("athlete.png") 60% center/cover no-repeat}
+ header{height:70px;padding:0 5%}
+ .hero{min-height:calc(100svh - 70px);padding:50px 6%;align-items:center}
+ .hero:before{
+  background:linear-gradient(90deg,rgba(10,20,48,.94),rgba(10,20,48,.68)),
+  url("athlete.png") 60% center/cover no-repeat
+ }
  .hero-text{max-width:100%;padding-bottom:105px}
  h1{font-size:clamp(43px,12vw,62px);letter-spacing:-2px}
  .hero-desc{font-size:13px;max-width:360px;margin:20px 0 25px}
- .stats{top:auto;bottom:20px;left:6%;right:6%;transform:none;width:auto;display:flex;gap:9px}
- .stat{flex:1;min-width:0;padding:11px 12px}.stat strong{font-size:19px}.stat small{font-size:9px}
- .features,.section{padding-left:5%;padding-right:5%}.section-title{font-size:27px}
- .page-inner{padding:20px 5% 40px}.page-head{margin-bottom:25px}
- .review-page-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
- .payment-wrap{padding:20px}.account-drawer{padding:22px}
+ .side-info{
+  top:auto;bottom:20px;left:6%;right:6%;
+  transform:none;width:auto;display:flex;gap:9px
+ }
+ .info-card{flex:1;min-width:0;padding:11px 12px}
+ .info-card strong{font-size:16px}
+ .info-card small{font-size:9px}
+ .info-card p{font-size:9px}
+ .features,.section{padding-left:5%;padding-right:5%}
+ .section-title{font-size:26px}
+ .page-inner{padding:20px 5% 40px}
+ .page-head{margin-bottom:25px}
+ .review-page-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .payment-wrap{padding:20px}
+ .account-drawer{padding:22px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
 </style>
 </head>
+
 <body>
 <header>
  <div class="logo">FIT<span>ZONE</span></div>
+
  <nav class="nav">
   <a href="#home">Главная</a>
-  <a href="#advantages">Преимущества</a>
-  <button class="btn" onclick="openPage('plansPage')">Выбрать абонемент</button>
-  <button class="btn" style="background:#172b4c;border:1px solid #ffffff22" onclick="openPage('reviewsPage')">Отзывы</button>
+  <a href="#advantages">О клубе</a>
+  <button class="btn" onclick="openPage('plansPage')">Абонементы</button>
+  <button class="btn" style="background:#172b4c;border:1px solid var(--line)" onclick="openPage('reviewsPage')">Отзывы</button>
  </nav>
- <button class="menu-btn" onclick="openAccount()" aria-label="Открыть меню">☰</button>
+
+ <button class="menu-btn" onclick="openAccount()" aria-label="Открыть меню">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+   <path d="M4 7h16M4 12h16M4 17h16"/>
+  </svg>
+ </button>
 </header>
 
 <main>
 <section class="hero" id="home">
  <div class="hero-text">
-  <div class="eyebrow">ТВОЯ НОВАЯ ЭРА НАЧИНАЕТСЯ ЗДЕСЬ</div>
-  <h1>ТВОЯ ФОРМА.<br><span>ТВОИ ПРАВИЛА.</span></h1>
-  <p class="hero-desc">Стань сильнее. Стань увереннее. Сделай первый шаг к лучшей версии себя вместе с FitZone.</p>
+  <div class="eyebrow">ФИТНЕС-КЛУБ FITZONE</div>
+  <h1>ТРЕНИРУЙСЯ<br><span>В СВОЁМ РИТМЕ.</span></h1>
+  <p class="hero-desc">
+   Пространство для тренировок, работы над собой и хорошего самочувствия.
+   Выбирай удобный формат занятий и начинай тогда, когда будешь готов.
+  </p>
   <div class="hero-actions">
-   <button class="btn" onclick="openPage('plansPage')">Выбрать абонемент →</button>
-   <button class="text-link" style="background:none;border:0" onclick="openPage('reviewsPage')">Читать отзывы ↓</button>
+   <button class="btn" onclick="openPage('plansPage')">Посмотреть абонементы</button>
+   <button class="text-link" onclick="openPage('reviewsPage')">Отзывы посетителей →</button>
+  </div>
+  <div class="hero-note">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+   </svg>
+   Можно выбрать абонемент на месяц или на год
   </div>
  </div>
- <div class="stats">
-  <div class="stat"><strong>99.5%</strong><small>посетителей добились результата</small></div>
-  <div class="stat"><strong>13 000+</strong><small>довольных отзывов</small></div>
+
+ <div class="side-info">
+  <div class="info-card">
+   <small>ФОРМАТ ЗАНЯТИЙ</small>
+   <strong>Для себя</strong>
+   <p>Самостоятельные тренировки и работа с тренером.</p>
+  </div>
+  <div class="info-card">
+   <small>АБОНЕМЕНТЫ</small>
+   <strong>От 7 000 ₽</strong>
+   <p>Есть варианты на месяц, год и два года.</p>
+  </div>
  </div>
 </section>
+
 <section class="features" id="advantages">
- <article class="feature"><div class="feature-icon">✦</div><div><h3>Опытные тренеры</h3><p>Профессионалы помогут прийти к твоей цели.</p></div></article>
- <article class="feature"><div class="feature-icon">↗</div><div><h3>Отличный результат</h3><p>Комфортные условия для твоего прогресса.</p></div></article>
- <article class="feature"><div class="feature-icon">₽</div><div><h3>Доступная цена</h3><p>Выбирай абонемент под свои планы.</p></div></article>
+ <article class="feature">
+  <div class="feature-icon">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+    <circle cx="12" cy="8" r="3"/><path d="M5 20c0-4 2.8-6 7-6s7 2 7 6M4 5l1-2m15 2-1-2"/>
+   </svg>
+  </div>
+  <div><h3>Помощь тренера</h3><p>Можно заниматься самостоятельно или обратиться за помощью.</p></div>
+ </article>
+
+ <article class="feature">
+  <div class="feature-icon">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+    <path d="M3 17l6-6 4 3 8-9"/><path d="M15 5h6v6"/>
+   </svg>
+  </div>
+  <div><h3>Постепенный прогресс</h3><p>Выбирай нагрузку и темп, которые подходят именно тебе.</p></div>
+ </article>
+
+ <article class="feature">
+  <div class="feature-icon">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+    <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>
+   </svg>
+  </div>
+  <div><h3>Понятные тарифы</h3><p>Стоимость и срок каждого абонемента указаны заранее.</p></div>
+ </article>
 </section>
+
 <section class="section">
- <h2 class="section-title">МНЕНИЕ НАШИХ КЛИЕНТОВ</h2>
- <p class="section-sub">Реальные впечатления посетителей FitZone</p>
- <div class="review-preview"><div class="stars">★★★★★</div><p>«Очень понравился спортзал, приятный тренер, чистые тренажёры, есть гардероб.»</p><button class="btn" onclick="openPage('reviewsPage')">Все отзывы →</button></div>
+ <h2 class="section-title">ОТЗЫВЫ ПОСЕТИТЕЛЕЙ</h2>
+ <p class="section-sub">Что говорят о занятиях в FitZone</p>
+ <div class="review-preview">
+  <div class="stars">★★★★★</div>
+  <p>«Очень понравился спортзал, приятный тренер, чистые тренажёры, есть гардероб.»</p>
+  <button class="btn" onclick="openPage('reviewsPage')">Читать отзывы</button>
+ </div>
 </section>
 </main>
-<footer><span>© 2026 FitZone. Все права защищены.</span><span>ТВОЯ ФОРМА. ТВОИ ПРАВИЛА.</span></footer>
+
+<footer>
+ <span>© 2026 FitZone</span>
+ <span>Информация об абонементах и условиях занятий</span>
+</footer>
 
 <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
-<section class="page" id="plansPage" aria-label="Выбор абонемента">
+<!-- СТРАНИЦА АБОНЕМЕНТОВ -->
+<section class="page" id="plansPage">
  <div class="page-inner">
-  <div class="page-head"><button class="back-btn" onclick="closeAll()" aria-label="Назад">←</button><div><div class="page-kicker">FITZONE MEMBERSHIP</div><h2>Выбери свой абонемент</h2></div></div>
+  <div class="page-head">
+   <button class="back-btn" onclick="closeAll()" aria-label="Назад">←</button>
+   <div><div class="page-kicker">FITZONE</div><h2>Абонементы</h2></div>
+  </div>
+
   <div class="plans-grid">
-   <article class="plan best"><div><span class="discount">−19%</span><h3 style="margin-top:15px">СПЕЦПРЕДЛОЖЕНИЕ · 2 ГОДА</h3><div class="price">100 000 ₽</div><p><span class="old-price">124 000 ₽</span><br>Экономия 24 000 ₽<br>Доступ в зал на 24 месяца</p></div><button class="btn" onclick="choosePlan('2 года',100000)">Выбрать абонемент</button></article>
-   <article class="plan"><div><h3>1 МЕСЯЦ</h3><div class="price">7 000 ₽</div><p>Доступ в зал<br>На 30 дней</p></div><button class="btn" onclick="choosePlan('1 месяц',7000)">Выбрать абонемент</button></article>
-   <article class="plan"><div><h3>1 ГОД</h3><div class="price">62 000 ₽</div><p>Доступ в зал<br>На 12 месяцев</p></div><button class="btn" onclick="choosePlan('1 год',62000)">Выбрать абонемент</button></article>
+   <article class="plan best">
+    <div>
+     <span class="discount">ВЫГОДНЕЕ НА 19%</span>
+     <h3 style="margin-top:15px">АБОНЕМЕНТ НА 2 ГОДА</h3>
+     <div class="price">100 000 ₽</div>
+     <p><span class="old-price">124 000 ₽</span><br>
+     Экономия 24 000 ₽<br>Срок действия — 24 месяца</p>
+    </div>
+    <button class="btn" onclick="choosePlan('2 года',100000)">Выбрать</button>
+   </article>
+
+   <article class="plan">
+    <div>
+     <h3>НА 1 МЕСЯЦ</h3>
+     <div class="price">7 000 ₽</div>
+     <p>Для тех, кто хочет начать с короткого срока.<br>30 дней</p>
+    </div>
+    <button class="btn" onclick="choosePlan('1 месяц',7000)">Выбрать</button>
+   </article>
+
+   <article class="plan">
+    <div>
+     <h3>НА 1 ГОД</h3>
+     <div class="price">62 000 ₽</div>
+     <p>Для регулярных тренировок в течение года.<br>12 месяцев</p>
+    </div>
+    <button class="btn" onclick="choosePlan('1 год',62000)">Выбрать</button>
+   </article>
   </div>
  </div>
 </section>
 
-<section class="page" id="paymentPage" aria-label="Оформление">
+<!-- СТРАНИЦА ЗАЯВКИ -->
+<section class="page" id="paymentPage">
  <div class="page-inner">
-  <div class="page-head"><button class="back-btn" onclick="openPage('plansPage')" aria-label="Назад к тарифам">←</button><div><div class="page-kicker">ПОСЛЕДНИЙ ШАГ</div><h2>Оформление абонемента</h2></div></div>
+  <div class="page-head">
+   <button class="back-btn" onclick="openPage('plansPage')" aria-label="Назад к тарифам">←</button>
+   <div><div class="page-kicker">ЗАЯВКА</div><h2>Оформление абонемента</h2></div>
+  </div>
+
   <div class="payment-wrap">
    <div class="payment-summary" id="chosenPlan"></div>
+
    <form id="paymentForm">
     <div class="form-grid">
-     <div class="field full"><label for="buyerEmail">Электронная почта</label><input id="buyerEmail" type="email" placeholder="name@example.com" required></div>
-     <div class="field full"><label for="cardName">Имя владельца карты</label><input id="cardName" autocomplete="off" placeholder="IVAN IVANOV" required></div>
-     <div class="field full"><label for="cardNumber">Номер карты</label><input id="cardNumber" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="0000 0000 0000 0000" required></div>
-     <div class="field"><label for="cardExpiry">Срок действия</label><input id="cardExpiry" inputmode="numeric" maxlength="5" placeholder="ММ/ГГ" required></div>
-     <div class="field"><label for="cardCvc">CVC / CVV</label><input id="cardCvc" inputmode="numeric" maxlength="3" placeholder="•••" required></div>
+     <div class="field full">
+      <label for="buyerName">Имя</label>
+      <input id="buyerName" type="text" placeholder="Как к вам обращаться" required maxlength="60">
+     </div>
+
+     <div class="field full">
+      <label for="buyerEmail">Электронная почта</label>
+      <input id="buyerEmail" type="email" placeholder="name@example.com" required>
+     </div>
+
+     <div class="field full">
+      <label for="buyerPhone">Номер телефона</label>
+      <input id="buyerPhone" type="tel" placeholder="+7 (___) ___-__-__" required>
+     </div>
     </div>
-    <p class="payment-note">Макет формы оплаты. Не вводи настоящие данные банковской карты: сайт не проводит платежи и не отправляет введённые реквизиты.</p>
-    <button class="btn" type="submit">Подтвердить оформление</button>
+
+    <p class="payment-note">
+     После отправки заявки с вами можно будет связаться для уточнения деталей и способа оплаты.
+    </p>
+    <button class="btn" type="submit">Отправить заявку</button>
    </form>
-   <div class="success" id="paymentSuccess"><div class="check">✓</div><h2>Заявка оформлена!</h2><p style="color:var(--muted);margin-top:12px">Спасибо! Мы получили твой запрос.</p><button class="btn" style="margin-top:24px" onclick="closeAll()">Вернуться на главную</button></div>
+
+   <div class="success" id="paymentSuccess">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+     <circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/>
+    </svg>
+    <h2>Заявка отправлена</h2>
+    <p style="color:var(--muted);margin-top:12px">Спасибо! Данные заявки сохранены в этом браузере.</p>
+    <button class="btn" style="margin-top:24px" onclick="closeAll()">Вернуться на главную</button>
+   </div>
   </div>
  </div>
 </section>
 
-<section class="page" id="reviewsPage" aria-label="Отзывы">
+<!-- СТРАНИЦА ОТЗЫВОВ -->
+<section class="page" id="reviewsPage">
  <div class="page-inner">
-  <div class="page-head"><button class="back-btn" onclick="closeAll()" aria-label="Назад">←</button><div><div class="page-kicker">ОТЗЫВЫ ПОСЕТИТЕЛЕЙ</div><h2>Что говорят о FitZone</h2></div></div>
-  <div class="review-page-grid" id="reviewsList">
-   <article class="review-card"><div class="stars">★★★★★</div><p>Очень понравился спортзал, приятный тренер, чистые тренажёры, есть гардероб.</p><strong>Миша</strong></article>
-   <article class="review-card"><div class="stars">★★★★★</div><p>Мне все понравилось!</p><strong>Артём</strong></article>
+  <div class="page-head">
+   <button class="back-btn" onclick="closeAll()" aria-label="Назад">←</button>
+   <div><div class="page-kicker">ВПЕЧАТЛЕНИЯ ПОСЕТИТЕЛЕЙ</div><h2>Отзывы</h2></div>
   </div>
+
+  <div class="review-page-grid" id="reviewsList">
+   <article class="review-card">
+    <div class="stars">★★★★★</div>
+    <p>Очень понравился спортзал, приятный тренер, чистые тренажёры, есть гардероб.</p>
+    <strong>Миша</strong>
+   </article>
+   <article class="review-card">
+    <div class="stars">★★★★★</div>
+    <p>Мне всё понравилось!</p>
+    <strong>Артём</strong>
+   </article>
+  </div>
+
   <form class="review-form" id="reviewForm">
    <h3>Оставить отзыв</h3>
-   <input id="reviewName" placeholder="Твоё имя" maxlength="30" required>
-   <textarea id="reviewText" placeholder="Расскажи о своих впечатлениях..." maxlength="400" required></textarea>
-   <div style="font-size:12px;color:#aab8cf">Твоя оценка:</div>
-   <div class="rating" id="rating"><button type="button" data-star="1">★</button><button type="button" data-star="2">★</button><button type="button" data-star="3">★</button><button type="button" data-star="4">★</button><button type="button" data-star="5" class="active">★</button></div>
+   <input id="reviewName" placeholder="Имя" maxlength="30" required>
+   <textarea id="reviewText" placeholder="Текст отзыва" maxlength="400" required></textarea>
+   <div style="font-size:12px;color:#aab8cf">Оценка</div>
+   <div class="rating">
+    <button type="button" data-star="1">★</button>
+    <button type="button" data-star="2">★</button>
+    <button type="button" data-star="3">★</button>
+    <button type="button" data-star="4">★</button>
+    <button type="button" data-star="5" class="active">★</button>
+   </div>
    <button class="btn" type="submit">Опубликовать отзыв</button>
   </form>
  </div>
 </section>
 
-<aside class="account-drawer" id="accountDrawer" aria-label="Личный кабинет">
- <div class="account-head"><button class="back-btn" id="accountBack" onclick="accountBack()" style="display:none" aria-label="Назад">←</button><h2 id="accountTitle">Личный кабинет</h2><button class="close-btn" onclick="closeAll()" style="margin-left:auto">×</button></div>
- <div class="account-links" id="accountLinks">
-  <button onclick="showAccount('membership')">🎟　Мой абонемент</button>
-  <button onclick="showAccount('period')">📅　Срок действия</button>
-  <button onclick="showAccount('trainer')">🏋️　Мой тренер</button>
+<!-- БОКОВОЕ МЕНЮ -->
+<aside class="account-drawer" id="accountDrawer">
+ <div class="account-head">
+  <button class="back-btn" id="accountBack" onclick="accountBack()" style="display:none" aria-label="Назад">←</button>
+  <h2 id="accountTitle">Личный кабинет</h2>
+  <button class="close-btn" onclick="closeAll()" style="margin-left:auto">×</button>
  </div>
- <div class="account-detail" id="accountDetail"><div class="account-info" id="accountInfo"></div></div>
+
+ <div class="account-links" id="accountLinks">
+  <button onclick="showAccount('membership')">Мой абонемент</button>
+  <button onclick="showAccount('period')">Срок действия</button>
+  <button onclick="showAccount('trainer')">Мой тренер</button>
+ </div>
+
+ <div class="account-detail" id="accountDetail">
+  <div class="account-info" id="accountInfo"></div>
+ </div>
 </aside>
 
 <script>
 const overlay=document.getElementById('overlay');
 const pages=['plansPage','paymentPage','reviewsPage'];
-let selectedPlan='',selectedPrice=0,stars=5,accountSection='';
+let selectedPlan='';
+let selectedPrice=0;
+let stars=5;
 
 function closeAll(){
  overlay.classList.remove('show');
  pages.forEach(id=>document.getElementById(id).classList.remove('show'));
  document.getElementById('accountDrawer').classList.remove('show');
 }
+
 function openPage(id){
  document.getElementById('accountDrawer').classList.remove('show');
  pages.forEach(p=>document.getElementById(p).classList.remove('show'));
@@ -220,84 +590,143 @@ function openPage(id){
  document.getElementById(id).classList.add('show');
  document.getElementById(id).scrollTop=0;
 }
+
 function openAccount(){
  pages.forEach(p=>document.getElementById(p).classList.remove('show'));
  overlay.classList.add('show');
  document.getElementById('accountDrawer').classList.add('show');
  accountBack();
 }
+
 function choosePlan(name,price){
- selectedPlan=name;selectedPrice=price;
- document.getElementById('chosenPlan').textContent=name+' — '+price.toLocaleString('ru-RU')+' ₽';
+ selectedPlan=name;
+ selectedPrice=price;
+ document.getElementById('chosenPlan').textContent=
+  name+' — '+price.toLocaleString('ru-RU')+' ₽';
+
  document.getElementById('paymentForm').style.display='block';
  document.getElementById('paymentSuccess').style.display='none';
  openPage('paymentPage');
 }
+
 function showAccount(section){
- accountSection=section;
  const data={
-  membership:'<strong>Мой абонемент</strong><br>Тип: Годовой абонемент<br>Стоимость: 62 000 ₽<br>Статус: активен',
-  period:'<strong>Срок действия</strong><br>Дата начала: 01.01.2026<br>Дата окончания: 31.12.2026<br>Осталось: информация появится после оформления абонемента',
-  trainer:'<div class="trainer-avatar">🏋️</div><strong>Мой тренер</strong><br>Александр Иванов<br>Телефон: +7 (900) 000-00-00<br>Опыт работы: 7 лет'
+  membership:
+   '<strong>Мой абонемент</strong><br>Тип: Пока не оформлен<br>Стоимость: —<br>Статус: ожидает оформления',
+  period:
+   '<strong>Срок действия</strong><br>Дата начала: —<br>Дата окончания: —<br>Информация появится после оформления абонемента.',
+  trainer:
+   '<div class="trainer-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3"/><path d="M5 21c0-4 2.8-7 7-7s7 3 7 7"/></svg></div><strong>Мой тренер</strong><br>Информация о тренере появится после назначения.'
  };
+
  document.getElementById('accountLinks').style.display='none';
  document.getElementById('accountDetail').classList.add('show');
  document.getElementById('accountBack').style.display='block';
- document.getElementById('accountTitle').textContent=section==='membership'?'Мой абонемент':section==='period'?'Срок действия':'Мой тренер';
+
+ const titles={
+  membership:'Мой абонемент',
+  period:'Срок действия',
+  trainer:'Мой тренер'
+ };
+
+ document.getElementById('accountTitle').textContent=titles[section];
  document.getElementById('accountInfo').innerHTML=data[section];
 }
+
 function accountBack(){
  document.getElementById('accountLinks').style.display='grid';
  document.getElementById('accountDetail').classList.remove('show');
  document.getElementById('accountBack').style.display='none';
  document.getElementById('accountTitle').textContent='Личный кабинет';
- accountSection='';
 }
-document.querySelectorAll('[data-star]').forEach(btn=>btn.addEventListener('click',()=>{
- stars=Number(btn.dataset.star);
- document.querySelectorAll('[data-star]').forEach(b=>b.classList.toggle('active',Number(b.dataset.star)<=stars));
-}));
+
+/* Выбор количества звёзд */
+document.querySelectorAll('[data-star]').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  stars=Number(btn.dataset.star);
+  document.querySelectorAll('[data-star]').forEach(b=>{
+   b.classList.toggle('active',Number(b.dataset.star)<=stars);
+  });
+ });
+});
+
+/* Отзывы сохраняются в браузере */
 function renderReviews(){
  const list=document.getElementById('reviewsList');
  list.querySelectorAll('[data-user-review]').forEach(el=>el.remove());
+
  const saved=JSON.parse(localStorage.getItem('fitzoneReviews')||'[]');
+
  saved.forEach(r=>{
-  const card=document.createElement('article');card.className='review-card';card.dataset.userReview='1';
-  const rating=document.createElement('div');rating.className='stars';rating.textContent='★'.repeat(r.stars);
-  const p=document.createElement('p');p.textContent=r.text;
-  const author=document.createElement('strong');author.textContent=r.name;
-  card.append(rating,p,author);list.appendChild(card);
+  const card=document.createElement('article');
+  card.className='review-card';
+  card.dataset.userReview='1';
+
+  const rating=document.createElement('div');
+  rating.className='stars';
+  rating.textContent='★'.repeat(r.stars);
+
+  const p=document.createElement('p');
+  p.textContent=r.text;
+
+  const author=document.createElement('strong');
+  author.textContent=r.name;
+
+  card.append(rating,p,author);
+  list.appendChild(card);
  });
 }
+
 document.getElementById('reviewForm').addEventListener('submit',e=>{
  e.preventDefault();
+
  const name=document.getElementById('reviewName').value.trim();
  const text=document.getElementById('reviewText').value.trim();
+
  if(!name||!text)return;
+
  const saved=JSON.parse(localStorage.getItem('fitzoneReviews')||'[]');
  saved.push({name,text,stars});
+
  localStorage.setItem('fitzoneReviews',JSON.stringify(saved));
- renderReviews();e.target.reset();stars=5;
- document.querySelectorAll('[data-star]').forEach(b=>b.classList.toggle('active',Number(b.dataset.star)<=5));
+ renderReviews();
+
+ e.target.reset();
+ stars=5;
+
+ document.querySelectorAll('[data-star]').forEach(b=>{
+  b.classList.toggle('active',Number(b.dataset.star)<=5);
+ });
 });
+
+/* Заявка сохраняется локально. Никакие данные никуда не отправляются. */
 document.getElementById('paymentForm').addEventListener('submit',e=>{
  e.preventDefault();
- // Не отправляем и не сохраняем данные банковской карты.
+
+ const application={
+  name:document.getElementById('buyerName').value.trim(),
+  email:document.getElementById('buyerEmail').value.trim(),
+  phone:document.getElementById('buyerPhone').value.trim(),
+  plan:selectedPlan,
+  price:selectedPrice,
+  date:new Date().toISOString()
+ };
+
+ const applications=JSON.parse(localStorage.getItem('fitzoneApplications')||'[]');
+ applications.push(application);
+ localStorage.setItem('fitzoneApplications',JSON.stringify(applications));
+
  document.getElementById('paymentForm').style.display='none';
  document.getElementById('paymentSuccess').style.display='block';
 });
-document.getElementById('cardNumber').addEventListener('input',e=>{
- let v=e.target.value.replace(/\D/g,'').slice(0,16);
- e.target.value=v.replace(/(\d{4})(?=\d)/g,'$1 ');
+
+/* Простое форматирование номера телефона */
+document.getElementById('buyerPhone').addEventListener('input',e=>{
+ let value=e.target.value;
+ if(value.length>20)value=value.slice(0,20);
+ e.target.value=value;
 });
-document.getElementById('cardExpiry').addEventListener('input',e=>{
- let v=e.target.value.replace(/\D/g,'').slice(0,4);
- if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);
- e.target.value=v;
-});
-document.getElementById('cardCvc').addEventListener('input',e=>{
- e.target.value=e.target.value.replace(/\D/g,'').slice(0,3);
-});
+
 renderReviews();
 </script>
 </body>
